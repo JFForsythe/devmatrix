@@ -109,9 +109,10 @@ upgrade as a substitute for checking compatibility and both outputs.
 - The welcome connect action checks an Ed25519 signed nonce, and pairing
   compares returned identity material with the saved key. Security → Device
   identity offers a manual check. These are not an encrypted or
-  automatically verified session: current cached reconnects and the
-  `?device=<host>` path can send a saved token without a fresh identity
-  check. The security model and current limitations are owned by
+  automatically verified session: current cached reconnects can send a
+  saved token without a fresh identity check. A `?device=<host>` link
+  preselects a panel only while nothing is paired; it does not change an
+  existing pairing. The security model and current limitations are owned by
   [docs/SECURITY.md](../../docs/SECURITY.md).
 - LAN bearer tokens are browser-local. A `401` opens claim-code pairing and
   retries the interrupted request after the panel code is accepted.
@@ -144,7 +145,7 @@ in `package.json` and their complete resolved closure is recorded in
 | `@noble/ed25519` | 2.3.0 | MIT | <https://github.com/paulmillr/noble-ed25519> |
 | `@noble/hashes` | 1.8.0 | MIT | <https://github.com/paulmillr/noble-hashes> |
 | `fflate` | 0.8.2 | MIT | <https://github.com/101arrowz/fflate> |
-| `preact` | 10.27.2 | MIT | <https://github.com/preactjs/preact> |
+| `preact` | 10.27.3 | MIT | <https://github.com/preactjs/preact> |
 | `vite` | 5.4.21 | MIT | <https://github.com/vitejs/vite> |
 | `typescript` | 5.9.3 | Apache-2.0 | <https://github.com/microsoft/TypeScript> |
 | `@preact/preset-vite` | 2.10.2 | MIT | <https://github.com/preactjs/preset-vite> |
