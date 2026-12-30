@@ -134,7 +134,12 @@ export class ConsoleTransport {
 
   constructor() {
     const params = new URLSearchParams(window.location.search);
-    const requestedAddress = normalizeAddress(params.get("device") ?? "");
+    const linkAddress = normalizeAddress(params.get("device") ?? "");
+    const pairedAddress = normalizeAddress(storageGet(DEVICE_KEY));
+    // A link may preselect a panel only while nothing is paired. Changing
+    // panels stays with the connect flow, which checks the panel's identity.
+    const linkWouldMovePairing = Boolean(storageGet(TOKEN_KEY)) && Boolean(pairedAddress) && linkAddress !== pairedAddress;
+    const requestedAddress = linkWouldMovePairing ? "" : linkAddress;
     if (requestedAddress) storageSet(DEVICE_KEY, requestedAddress);
 
     const storedAddress = normalizeAddress(storageGet(DEVICE_KEY));
